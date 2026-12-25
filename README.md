@@ -73,3 +73,7 @@ agy models
 - [jacob-bd/antigravity-cli-skill](https://github.com/jacob-bd/antigravity-cli-skill/tree/42c99e1b968a9e345ac1f9afb0d7c794d873abe6) 是主要参考。开发时参考了它的非交互调用示例、额度预检、权限设置和结果检查方法。这里没有打包该项目的技能文件，运行时也无需安装它。
 
 这是个人项目，与 OpenAI、Google 和上述项目作者没有官方合作关系。
+
+## 许可
+
+本项目的原创部分采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)，沿用 [The Shop 发布的 1.0 版文本](https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE)。这是带有额外限制的源码可用许可，与标准 MIT 不同。第 2 条排除了 Anthropic 等指定主体，独立用户仍可为自己的非 Anthropic 用途选择工具。具体范围以许可原文为准。
