@@ -1,0 +1,7 @@
+runs/
+*.log
+*.bak
+.env*
+*.jsonl
+.DS_Store
+Thumbs.db
