@@ -1,5 +1,7 @@
 # Codex × Agy Bridge
 
+[![MIT + NO CLAUDE](https://img.shields.io/badge/MIT-%2B%20NO%20CLAUDE-e11d2e?style=for-the-badge&labelColor=20242b)](LICENSE)
+
 在 Codex 里用 Google Antigravity CLI（`agy`）做一次独立分析。Windows · PowerShell 7.2+
 
 起因很简单。我习惯在 Codex 里改代码、跑测试，手里也有 Google 的订阅。遇到一堆测试记录时，我想让 Gemini 帮我整理一遍，或者独立判断一次，再回到 Codex 核对结果。
