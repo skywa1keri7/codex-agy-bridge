@@ -2,11 +2,11 @@
 
 [![MIT + NO CLAUDE](https://img.shields.io/badge/MIT-%2B%20NO%20CLAUDE-e11d2e?style=for-the-badge&labelColor=20242b)](LICENSE)
 
-在 Codex 里用 Google Antigravity CLI（`agy`）做一次独立分析。Windows · PowerShell 7.2+
+在 Codex 里用 Google Antigravity CLI（`agy`）做一次独立分析。macOS · Python 3 或 Windows · PowerShell 7.2+
 
 起因很简单。我习惯在 Codex 里改代码、跑测试，手里也有 Google 的订阅。遇到一堆测试记录时，我想让 Gemini 帮我整理一遍，或者独立判断一次，再回到 Codex 核对结果。
 
-这里有两个手动调用的技能和两份 PowerShell 脚本。平时照常用 Codex。需要第二个意见时，在消息开头选一个技能，任务结束就回到原来的工作方式。没有反向代理，也不用替换 Codex 的模型提供商。
+这里有两个手动调用的技能和对应平台的脚本。平时照常用 Codex。需要第二个意见时，在消息开头选一个技能，任务结束就回到原来的工作方式。没有反向代理，也不用替换 Codex 的模型提供商。
 
 ## 试一下
 
@@ -27,7 +27,34 @@ Android 实机第一次失败、第二次通过。iOS 只在模拟器通过。
 
 Eco 主要省在回传内容。原始问题仍会进入 Codex，最终执行和验收也要消耗额度。短问题直接问 Codex 往往更快。
 
-## 安装
+## macOS 安装
+
+在 Apple Silicon 和 agy 1.5.32 上测试过 Eco 模式。需要 Codex、`/usr/bin/python3` 和已登录的 Google 官方 CLI（`~/.local/bin/agy`）。无需 PowerShell 或第三方 Python 包。
+
+切到 `mac` 分支，在仓库根目录运行以下命令。已有同名目录时安装会停止。
+
+```zsh
+python3 - <<'PYTHON'
+from pathlib import Path
+import shutil
+root = Path.home() / ".codex"
+dirs = ["agy-team", "skills/agycli", "skills/agycli-eco"]
+for name in dirs:
+    if (root / name).exists():
+        raise SystemExit(f"已存在 {root / name}")
+for name in dirs:
+    shutil.copytree(Path("mac") / name, root / name, ignore=shutil.ignore_patterns("runs", "__pycache__"))
+PYTHON
+```
+
+新开 Codex 对话，输入 `/agy` 选择技能。也可以在终端直接运行，去掉 `-DryRun` 后会将任务和材料发送给外部模型。
+
+```zsh
+~/.codex/agy-team/bridge.py eco -Task '只列出重复编号' -Context 'A1 B2 A1 C3' -DryRun
+~/.codex/agy-team/bridge.py team -Neon '判断能否发布' -Hydrogen '列出缺项' -Context '两个平台都要通过，只有 Android 通过' -DryRun
+```
+
+## Windows 安装
 
 先安装 [Codex](https://github.com/openai/codex)、[PowerShell 7](https://github.com/PowerShell/PowerShell) 和 [Antigravity CLI](https://antigravity.google/docs/getting-started/?tab=cli)。在 PowerShell 7 中登录并确认账号能查询额度和模型。
 
@@ -48,7 +75,7 @@ agy models
 
 安装只新增 `~/.codex/agy-team`、`~/.codex/skills/agycli` 和 `~/.codex/skills/agycli-eco`。同名目录存在时会停止。不会改动 `AGENTS.md`、`config.toml` 或 agy 的全局设置。新开对话后选技能。卸载时移走这三个目录即可，需要保留历史统计的话先备份 `agy-team/runs`。
 
-## 直接从终端调用
+## Windows 终端调用
 
 ```powershell
 & "$HOME/.codex/agy-team/Invoke-Eco.ps1" -Task '只列出重复编号' -Context 'A1 B2 A1 C3'

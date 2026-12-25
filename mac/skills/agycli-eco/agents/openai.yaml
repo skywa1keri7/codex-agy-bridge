@@ -1,0 +1,5 @@
+interface:
+  display_name: "agycli-eco"
+  short_description: "单次省额模式，Gemini 主做，Codex 核验交付"
+policy:
+  allow_implicit_invocation: false
