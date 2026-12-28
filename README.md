@@ -46,20 +46,20 @@ agy models
 ./install.ps1
 ```
 
-安装只新增 `~/.codex/agy-team`、`~/.codex/skills/agycli` 和 `~/.codex/skills/agycli-eco`。同名目录存在时会停止。不会改动 `AGENTS.md`、`config.toml` 或 agy 的全局设置。新开对话后选技能。卸载时移走这三个目录即可，需要保留历史统计的话先备份 `agy-team/runs`。
+安装只新增 `~/.codex/agy-team`、`~/.codex/skills/agycli` 和 `~/.codex/skills/agycli-eco`（自定义了 `CODEX_HOME` 时自动跟随）。同名目录存在时会停止。后续升级可用 `./install.ps1 -Update`（仅覆盖受管文件并保留 `agy-team/runs`）；卸载可用 `./install.ps1 -Uninstall`（默认保留 `runs/`）。不会改动 `AGENTS.md`、`config.toml` 或 agy 的全局设置。新开对话后选技能。
 
 ## 直接从终端调用
 
 ```powershell
-& "$HOME/.codex/agy-team/Invoke-Eco.ps1" -Task '只列出重复编号' -Context 'A1 B2 A1 C3'
-& "$HOME/.codex/agy-team/Invoke-Team.ps1" -Neon '判断能否发布' -Hydrogen '列出缺项' -Context '两个平台都要通过，只有 Android 通过'
-& "$HOME/.codex/agy-team/Invoke-Team.ps1" -Report latest
+pwsh -NoProfile -NonInteractive -File "$HOME/.codex/agy-team/Invoke-Eco.ps1" -Task '只列出重复编号' -Context 'A1 B2 A1 C3'
+pwsh -NoProfile -NonInteractive -File "$HOME/.codex/agy-team/Invoke-Team.ps1" -Neon '判断能否发布' -Hydrogen '列出缺项' -Context '两个平台都要通过，只有 Android 通过'
+pwsh -NoProfile -NonInteractive -File "$HOME/.codex/agy-team/Invoke-Team.ps1" -Report latest
 ```
 
-- `-DryRun` 只看将要调用的角色。Neon 默认 Medium，`-Deep` 切到 High。Eco 要完整些的回复可加 `-Full`，仍受脚本的长度限制。
-- Helium 做批量提取，Hydrogen 逐项核查。普通模式还可指定 Sonnet 或 Opus。所有角色共享传入的 `-Context`。
-- 脚本会核对模型和额度。任一额度窗口剩余不超过 20% 时暂停 Helium 和 Hydrogen，其他角色的阈值为 10%。取不到必要的额度信息时跳过。单次设置关闭超额 AI Credits。
-- 普通模式看 `state` 和各项 `jobs`。返回 `partial` 意味着有角色没完成。Eco 只返回运行编号、模型和答案，失败时抛错。脚本不会自动重试。
+- `-DryRun` 只看将要调用的角色。Neon 默认 Medium，`-Deep` 切到 High。Eco 要完整些的回复可加 `-Full`（长度上限放宽至 12000 字符）。两个脚本的 `-Context` 都支持从管道传入多行文本。
+- Helium 做批量提取，Hydrogen 逐项核查。普通模式还可指定 Sonnet 或 Opus。所有角色共享传入的 `-Context`（以带本次编号的 `<untrusted_data_*>` 标签隔离）。
+- 脚本会核对模型和额度。`models` 列表在 `runs/.models-cache.json` 中短时缓存 15 分钟以减少一次冷启动；任一额度窗口剩余不超过 20% 时暂停 Helium 和 Hydrogen，其他角色的阈值为 10%。取不到必要的额度信息时跳过。单次设置关闭超额 AI Credits。
+- 普通模式看 `state` 和各项 `jobs`。返回 `partial` 意味着有角色没完成。Eco 只返回运行编号、模型和答案，失败时抛错。脚本不会自动重试，`runs/` 默认保留最近 200 次记录。
 
 ## 数据会去哪儿
 
