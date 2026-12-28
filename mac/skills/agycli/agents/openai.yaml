@@ -1,0 +1,5 @@
+interface:
+  display_name: "agycli"
+  short_description: "单次启用 Google agy 分工，由 Codex 主控和验收"
+policy:
+  allow_implicit_invocation: false
