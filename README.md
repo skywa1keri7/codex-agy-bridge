@@ -31,23 +31,14 @@ Eco 主要省在回传内容。原始问题仍会进入 Codex，最终执行和�
 
 在 Apple Silicon 和 agy 1.5.32 上测试过 Eco 模式。需要 Codex、`/usr/bin/python3` 和已登录的 Google 官方 CLI（`~/.local/bin/agy`）。无需 PowerShell 或第三方 Python 包。
 
-切到 `mac` 分支，在仓库根目录运行以下命令。已有同名目录时安装会停止。
+切到 `mac` 分支，在仓库根目录先跑离线检查，再安装。已有同名目录时安装会停止，支持 `CODEX_HOME`、`--update`（保留 `agy-team/runs/`）与 `--uninstall`。
 
 ```zsh
-python3 - <<'PYTHON'
-from pathlib import Path
-import shutil
-root = Path.home() / ".codex"
-dirs = ["agy-team", "skills/agycli", "skills/agycli-eco"]
-for name in dirs:
-    if (root / name).exists():
-        raise SystemExit(f"已存在 {root / name}")
-for name in dirs:
-    shutil.copytree(Path("mac") / name, root / name, ignore=shutil.ignore_patterns("runs", "__pycache__"))
-PYTHON
+./mac/tests/smoke.py
+./mac/install.py
 ```
 
-新开 Codex 对话，输入 `/agy` 选择技能。也可以在终端直接运行，去掉 `-DryRun` 后会将任务和材料发送给外部模型。
+新开 Codex 对话，输入 `/agy` 选择技能。也可以在终端直接运行（多行材料可用 `-Context -` 从 stdin 传入），去掉 `-DryRun` 后会将任务和材料发送给外部模型。
 
 ```zsh
 ~/.codex/agy-team/bridge.py eco -Task '只列出重复编号' -Context 'A1 B2 A1 C3' -DryRun
